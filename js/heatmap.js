@@ -38,7 +38,11 @@ export function drawLegend(canvas, map, vmin, vmax, title, note, labels) {
     ctx.fillStyle = `rgb(${tmp[0] * 255 | 0},${tmp[1] * 255 | 0},${tmp[2] * 255 | 0})`;
     ctx.fillRect(x, 0, 1, h);
   }
-  const fmt = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 1 ? v.toFixed(2) : v.toFixed(3));
+  const fmt = (v) => {
+    const a = Math.abs(v);
+    const s = a >= 100 || a === 0 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : v.toPrecision(2);
+    return s.replace(/^-0$/, '0');
+  };
   labels.min.textContent = fmt(vmin);
   labels.max.textContent = fmt(vmax);
   labels.title.textContent = title;

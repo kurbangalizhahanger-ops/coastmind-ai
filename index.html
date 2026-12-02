@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CoastMind AI - Coastal Waterway Digital Twin</title>
   <meta name="description" content="Educational coastal digital twin: shallow-water hydrodynamics, sediment transport, ML seabed prediction and dredging decision support (synthetic data, hypothetical port).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
   {
@@ -18,108 +21,121 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo">&#9672;</span>
-      <div>
-        <h1>COASTMIND AI</h1>
-        <p>Coastal waterway digital twin &middot; hydrodynamics &middot; sediment &middot; ML &middot; dredging</p>
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 20c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 4 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M2 26c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 4 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+        <path d="M9 13 16 4l7 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <h1>CoastMind <span>AI</span></h1>
+        <p>Coastal waterway digital twin</p>
       </div>
     </div>
+    <div class="scenario-pick">
+      <label for="scenario-select">Scenario</label>
+      <select id="scenario-select" aria-label="Scenario"></select>
+    </div>
     <div class="badges">
-      <span class="badge warn" title="All data are numerical model output for a hypothetical port">SYNTHETIC DATA &middot; HYPOTHETICAL PORT</span>
-      <span class="badge" id="badge-version">schema &ndash;</span>
+      <span class="badge warn" title="All data are numerical model output for a hypothetical port, not observations">Synthetic data · hypothetical port</span>
+      <span class="badge" id="badge-version">–</span>
     </div>
   </header>
 
-  <main class="layout">
-    <aside class="panel left" id="controls">
-      <section>
-        <h2>Scenario</h2>
-        <select id="scenario-select" aria-label="Scenario"></select>
-        <p class="hint" id="scenario-desc">Loading&hellip;</p>
-      </section>
+  <main class="stage">
+    <section class="viewport" id="viewport">
+      <div id="status" class="status">Loading scenario data…</div>
+    </section>
 
-      <section>
-        <h2>Seabed layer</h2>
+    <!-- left: view controls -->
+    <aside class="panel left" id="controls">
+      <p class="scenario-desc" id="scenario-desc">Loading…</p>
+
+      <div class="group">
+        <div class="group-title">Seabed</div>
         <div class="seg" role="radiogroup" id="seabed-mode">
           <button data-mode="initial">Initial</button>
           <button data-mode="simulated" class="on">Simulated</button>
-          <button data-mode="ai">AI prediction</button>
+          <button data-mode="ai">AI forecast</button>
         </div>
-        <label class="row">AI model
+        <label class="field">
+          <span>AI model</span>
           <select id="model-select" aria-label="AI model"></select>
         </label>
-      </section>
+      </div>
 
-      <section>
-        <h2>Colour map</h2>
-        <div class="stack" id="color-mode">
-          <label><input type="radio" name="color" value="natural" checked> Natural view (water depth colour)</label>
-          <label><input type="radio" name="color" value="depth"> Bed elevation</label>
-          <label><input type="radio" name="color" value="change"> Seabed change (erosion + deposition)</label>
-          <label><input type="radio" name="color" value="erosion"> Erosion heatmap</label>
-          <label><input type="radio" name="color" value="deposition"> Deposition heatmap</label>
-          <label><input type="radio" name="color" value="ai_error"> AI error vs simulation</label>
-          <label><input type="radio" name="color" value="uncertainty"> AI ensemble spread</label>
-          <label><input type="radio" name="color" value="dredging"> Dredging plan (cut depth)</label>
-          <label><input type="radio" name="color" value="compliance"> Navigation depth margin</label>
+      <div class="group">
+        <div class="group-title">Map layer</div>
+        <div class="chips" id="color-mode">
+          <label class="chip wide"><input type="radio" name="color" value="natural" checked><span>Natural view</span></label>
+          <label class="chip"><input type="radio" name="color" value="depth"><span>Bed level</span></label>
+          <label class="chip"><input type="radio" name="color" value="change"><span>Bed change</span></label>
+          <label class="chip"><input type="radio" name="color" value="erosion"><span>Erosion</span></label>
+          <label class="chip"><input type="radio" name="color" value="deposition"><span>Deposition</span></label>
+          <label class="chip"><input type="radio" name="color" value="ai_error"><span>AI error</span></label>
+          <label class="chip"><input type="radio" name="color" value="uncertainty"><span>AI spread</span></label>
+          <label class="chip"><input type="radio" name="color" value="dredging"><span>Dredge plan</span></label>
+          <label class="chip"><input type="radio" name="color" value="compliance"><span>Depth margin</span></label>
         </div>
-      </section>
+      </div>
 
-      <section>
-        <h2>Overlays</h2>
-        <div class="stack">
-          <label><input type="checkbox" id="tg-particles" checked> Current particles</label>
-          <label><input type="checkbox" id="tg-vectors"> Current vectors</label>
-          <label><input type="checkbox" id="tg-water" checked> Water surface</label>
-          <label><input type="checkbox" id="tg-waves" checked> Wave display</label>
-          <label><input type="checkbox" id="tg-dredge" checked> Dredging zones</label>
-          <label><input type="checkbox" id="tg-harbour" checked> Port structures</label>
-        </div>
-        <label class="row">Vertical exaggeration
+      <div class="group">
+        <div class="group-title">Overlays</div>
+        <label class="switch"><input type="checkbox" id="tg-particles" checked><i></i><span>Current particles</span></label>
+        <label class="switch"><input type="checkbox" id="tg-vectors"><i></i><span>Current vectors</span></label>
+        <label class="switch"><input type="checkbox" id="tg-water" checked><i></i><span>Water surface</span></label>
+        <label class="switch"><input type="checkbox" id="tg-waves" checked><i></i><span>Waves</span></label>
+        <label class="switch"><input type="checkbox" id="tg-dredge" checked><i></i><span>Channel &amp; exclusion outline</span></label>
+        <label class="switch"><input type="checkbox" id="tg-harbour" checked><i></i><span>Port structures</span></label>
+        <label class="field slider">
+          <span>Vertical exaggeration <output id="exag-out">15×</output></span>
           <input type="range" id="exag" min="3" max="40" step="1" value="15">
-          <output id="exag-out">15&times;</output>
         </label>
-      </section>
-
-      <section class="legend-box">
-        <h2>Legend</h2>
-        <canvas id="legend" width="240" height="18"></canvas>
-        <div class="legend-labels"><span id="leg-min">&ndash;</span><span id="leg-title">&ndash;</span><span id="leg-max">&ndash;</span></div>
-        <p class="hint" id="leg-note"></p>
-      </section>
+      </div>
     </aside>
 
-    <section class="viewport" id="viewport">
-      <div id="status" class="status">Loading scenario data&hellip;</div>
-      <div class="overlay-info" id="overlay-info"></div>
-    </section>
-
+    <!-- right: telemetry -->
     <aside class="panel right" id="telemetry">
-      <h2>Telemetry</h2>
-      <div class="tele" id="tele-grid"></div>
-      <h2>AI model skill (this scenario)</h2>
-      <div class="tele small" id="ai-skill"></div>
-      <h2>Dredging strategies <span class="unit">(HCU = hypothetical cost units)</span></h2>
-      <div id="dredge-table" class="table-wrap"></div>
+      <div id="tele-grid"></div>
+      <div class="group">
+        <div class="group-title">AI forecast skill <span class="muted">this scenario</span></div>
+        <div id="ai-skill" class="kv"></div>
+      </div>
+      <details class="group" open>
+        <summary class="group-title">Dredging strategies <span class="muted">HCU = hypothetical cost units</span></summary>
+        <div id="dredge-table" class="table-wrap"></div>
+      </details>
     </aside>
+
+    <!-- floating legend -->
+    <div class="legend" id="legend-box">
+      <div class="legend-head">
+        <span id="leg-title">–</span>
+        <button class="info" type="button" aria-label="About this view">i
+          <span class="tip"><span id="leg-note"></span><span class="tip-sep"></span><span id="overlay-info"></span></span>
+        </button>
+      </div>
+      <canvas id="legend" width="240" height="10"></canvas>
+      <div class="legend-labels"><span id="leg-min">–</span><span id="leg-max">–</span></div>
+    </div>
   </main>
 
   <footer class="timeline">
     <div class="buttons">
-      <button id="btn-play" title="Start playback">&#9654; Play</button>
-      <button id="btn-pause" title="Pause">&#10074;&#10074; Pause</button>
-      <button id="btn-reset" title="Reset to first snapshot">&#8634; Reset</button>
-      <label>Speed
-        <select id="speed">
-          <option value="0.5">0.5&times;</option>
-          <option value="1" selected>1&times;</option>
-          <option value="2">2&times;</option>
-          <option value="4">4&times;</option>
-        </select>
-      </label>
+      <button id="btn-play" class="icon primary" title="Play" aria-label="Play"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>
+      <button id="btn-pause" class="icon" title="Pause" aria-label="Pause"><svg viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button>
+      <button id="btn-reset" class="icon" title="Back to first snapshot" aria-label="Reset"><svg viewBox="0 0 16 16"><path d="M3 2.5h2v11H3zM14 2.5v11L6 8z"/></svg></button>
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+        <option value="2">2×</option>
+        <option value="4">4×</option>
+      </select>
     </div>
-    <input type="range" id="timeline" min="0" max="0" step="1" value="0" aria-label="Timeline">
-    <div class="time-readout" id="time-readout">t = &ndash;</div>
+    <div class="track">
+      <input type="range" id="timeline" min="0" max="0" step="1" value="0" aria-label="Timeline">
+      <div class="ticks" id="timeline-ticks"></div>
+    </div>
+    <div class="time-readout" id="time-readout">–</div>
   </footer>
 
   <noscript><p class="status">This digital twin needs JavaScript and WebGL.</p></noscript>

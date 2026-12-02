@@ -53,12 +53,13 @@ async function selectScenario(id) {
   currents = new Currents(stage, S);
   water = new Water(stage, S);
   document.getElementById('scenario-desc').textContent =
-    `${S.meta.description}. Grid ${S.nx}×${S.ny}, Δx = ${S.dx} m, MORFAC ${S.time.morfac}. ${S.meta.data_nature}.`;
-  document.getElementById('badge-version').textContent = `schema ${S.meta.schema_version} · v${S.meta.project_version}`;
+    `${S.meta.description}. ${S.nx}×${S.ny} grid, ${S.dx} m cells, MORFAC ${S.time.morfac}. Synthetic model output.`;
+  document.getElementById('badge-version').textContent = `v${S.meta.project_version}`;
   const models = S.ai ? Object.keys(S.ai.models) : [];
   const keep = models.includes(controls.state.model) ? controls.state.model : (S.ai ? S.ai.default_model : '');
   controls.populateModels(models, keep);
   controls.setTimeRange(S.nt);
+  controls.setTicks(S.time.morph_time_s.map((v) => v / 86400));
   setStatus('');
   refresh();
 }
@@ -171,8 +172,8 @@ function refresh() {
   renderAISkill(document.getElementById('ai-skill'), S, st.model);
   renderDredgeTable(document.getElementById('dredge-table'), S, layer.strategy ||
     (S.dredging && S.dredging.strategies[`ai_lp_${st.model}`] ? `ai_lp_${st.model}` : S.dredging?.default_strategy));
-  controls.setReadout(`t = ${T.hydroH.toFixed(1)} h · morph ${T.morphD.toFixed(2)} d · snapshot ${t + 1}/${S.nt}`);
-  infoEl.innerHTML = `${S.meta.scenario_id} · ${bed.label}<br>` +
+  controls.setReadout(`Day ${T.morphD.toFixed(2)}`, `hydro ${T.hydroH.toFixed(1)} h · snapshot ${t + 1}/${S.nt}`);
+  infoEl.innerHTML = `Showing the ${bed.label}. ` +
     `Particles advected by the simulated depth-averaged velocity, time-lapse ×${TIME_LAPSE}. ` +
     `Wave height, period, direction and foam come from the model; individual crest positions are illustrative. Vertical exaggeration ×${st.exag} (waves ≤ ×8).`;
 }

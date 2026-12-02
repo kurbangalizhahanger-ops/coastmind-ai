@@ -45,55 +45,71 @@ export function computeTelemetry(S, t, required) {
   };
 }
 
-export function renderTelemetry(el, T, required, model) {
-  const rows = [
-    ['Simulation time', `${fmt(T.hydroH, 1, 'h')} hydro`],
-    ['Morphological time', fmt(T.morphD, 2, 'days')],
-    ['Water level (offshore bc)', fmt(T.level, 2, 'm')],
-    ['Average current speed', fmt(T.meanU, 2, 'm/s')],
-    ['Maximum current speed', fmt(T.maxU, 2, 'm/s')],
-    ['Boundary current (forcing)', fmt(T.current, 2, 'm/s')],
-    ['Wave height Hs (offshore)', fmt(T.hs, 2, 'm')],
-    ['Wave period Tp', fmt(T.tp, 1, 's')],
-    ['Wind speed', fmt(T.wind, 1, 'm/s')],
-    ['Mean transport rate |q|', T.meanQ > 0 ? `${(T.meanQ * 1e6).toFixed(2)} mm²/s` : '0'],
-    ['Average seabed change', fmt(T.meanDz * 100, 2, 'cm')],
-    ['Maximum erosion', fmt(T.maxEro, 3, 'm')],
-    ['Maximum deposition', fmt(T.maxDep, 3, 'm')],
-    ['Min. navigation depth (CD)', fmt(T.minNav, 2, 'm'), T.minNav >= required ? 'good' : 'bad'],
-    ['Required depth (CD)', fmt(required, 2, 'm')],
-    ['Est. dredging volume', `${Math.round(T.deficitVol).toLocaleString('en-US')} m³`],
-    ['Depth compliance', fmt(100 * T.compliance, 1, '%'), T.compliance >= 0.999 ? 'good' : 'bad'],
-    ['Active AI model', model],
-    ['Water mass error', `${T.waterErr.toExponential(1)} m³`],
-    ['Sediment mass error', `${T.sedErr.toExponential(1)} m³`],
-  ];
-  el.innerHTML = rows.map(([k, v, c]) => `<div class="k">${k}</div><div class="v ${c || ''}">${v}</div>`).join('');
+const num = (v, d) => (Number.isFinite(v) ? v.toFixed(d) : 'n/a');
+const card = (k, v, unit, cls = '', title = '') =>
+  `<div class="card ${cls}" title="${title || k}"><div class="k">${k}</div><div class="v">${v}<small>${unit}</small></div></div>`;
+const group = (title, note, body) =>
+  `<div class="tgroup"><div class="tgroup-title">${title}<em>${note || ''}</em></div>${body}</div>`;
+
+export function renderTelemetry(el, T, required) {
+  const ok = T.minNav >= required;
+  const pct = Number.isFinite(T.compliance) ? 100 * T.compliance : NaN;
+  const q = T.meanQ > 0 ? (T.meanQ * 1e6).toFixed(1) : '0';
+  el.innerHTML =
+    group('Navigation channel', 'below chart datum',
+      `<div class="nav-card">
+         <div class="nav-row">
+           <div><div class="nav-label">Minimum depth</div>
+             <div class="nav-big ${ok ? 'good' : 'bad'}">${num(T.minNav, 2)}<small>m</small></div></div>
+           <div style="text-align:right"><div class="nav-label">Cells deep enough</div>
+             <div class="nav-big ${pct >= 99.9 ? 'good' : 'bad'}">${num(pct, 1)}<small>%</small></div></div>
+         </div>
+         <div class="bar"><i style="width:${Number.isFinite(pct) ? pct : 0}%"></i></div>
+         <div class="nav-meta"><span>Required <b>${num(required, 1)} m</b></span>
+           <span>To dredge <b>${Math.round(T.deficitVol).toLocaleString('en-US')} m³</b></span></div>
+       </div>`) +
+    group('Hydrodynamics', `t = ${num(T.hydroH, 1)} h`,
+      `<div class="cards">${card('Water level', num(T.level, 2), 'm', '', 'Offshore boundary water level relative to MSL')}` +
+      `${card('Mean current', num(T.meanU, 2), 'm/s', '', 'Average depth-averaged speed over wet cells')}` +
+      `${card('Max current', num(T.maxU, 2), 'm/s')}</div>`) +
+    group('Forcing', 'scenario input',
+      `<div class="cards">${card('Wave Hs', num(T.hs, 2), 'm', '', 'Offshore significant wave height')}` +
+      `${card('Period Tp', num(T.tp, 1), 's')}${card('Wind', num(T.wind, 1), 'm/s')}</div>`) +
+    group('Seabed', `day ${num(T.morphD, 2)}`,
+      `<div class="cards">${card('Max erosion', num(T.maxEro, 2), 'm')}${card('Max deposit', num(T.maxDep, 2), 'm')}` +
+      `${card('Mean change', num(T.meanDz * 100, 1), 'cm')}` +
+      `${card('Transport', q, 'mm²/s', '', 'Mean sediment transport rate |q| [mm²/s]')}` +
+      `${card('Water err.', T.waterErr.toExponential(0), 'm³', '', 'Water volume balance error (round-off level)')}` +
+      `${card('Sand err.', T.sedErr.toExponential(0), 'm³', '', 'Sediment volume balance error (round-off level)')}</div>`);
 }
 
 export function renderAISkill(el, S, model) {
-  if (!S.ai || !S.ai.models[model]) { el.innerHTML = '<div class="k">No AI prediction in this dataset</div><div></div>'; return; }
+  if (!S.ai || !S.ai.models[model]) { el.innerHTML = '<div class="k">No AI forecast in this dataset</div><div></div>'; return; }
   const m = S.ai.models[model].metrics;
   const days = S.ai.horizon_morph_s / 86400;
-  const rows = [['Horizon', `${days.toFixed(1)} morph. days`]];
-  for (const region of ['all', 'navigation']) {
-    if (!m[region]) continue;
-    rows.push([`RMSE (${region})`, `${(m[region].rmse_m * 100).toFixed(2)} cm`]);
-    rows.push([`R² (${region})`, Number.isFinite(m[region].r2) ? m[region].r2.toFixed(3) : 'n/a']);
-  }
-  el.innerHTML = rows.map(([k, v]) => `<div class="k">${k}</div><div class="v">${v}</div>`).join('');
+  const rows = [['Model', model.replace(/_/g, ' ')], ['Forecast horizon', `${days.toFixed(1)} days`]];
+  if (m.navigation) rows.push(['Error in channel (RMSE)', `${(m.navigation.rmse_m * 100).toFixed(2)} cm`]);
+  if (m.all) rows.push(['Error, whole area (RMSE)', `${(m.all.rmse_m * 100).toFixed(2)} cm`]);
+  if (m.all && Number.isFinite(m.all.r2)) rows.push(['R², whole area', m.all.r2.toFixed(3)]);
+  el.innerHTML = rows.map(([k, v]) => `<div class="k">${k}</div><div class="v">${v}</div>`).join('') +
+    '<div class="footnote" style="grid-column:span 2">Scored against the simulator, not field measurements.</div>';
 }
+
+const LABELS = {
+  no_predictive_maintenance: 'No planning', threshold: 'Threshold rule', oracle_lp: 'Perfect foresight',
+};
 
 export function renderDredgeTable(el, S, selected) {
   if (!S.dredging) { el.textContent = 'No dredging results in this dataset.'; return; }
   const st = S.dredging.strategies;
-  let html = '<table><tr><th>strategy</th><th>dredged m³</th><th>shortfall m³</th><th>OK %</th><th>cost kHCU</th></tr>';
+  let html = '<table><tr><th>Strategy</th><th>Dredged m³</th><th>Shortfall m³</th><th>OK %</th><th>kHCU</th></tr>';
   for (const [name, s] of Object.entries(st)) {
-    html += `<tr class="${name === selected ? 'sel' : ''}"><td>${name.replace('ai_lp_', 'AI·').replace(/_/g, ' ')}</td>` +
+    const label = LABELS[name] || name.replace('ai_lp_', 'AI · ').replace(/_/g, ' ');
+    html += `<tr class="${name === selected ? 'sel' : ''}"><td>${label}</td>` +
       `<td>${Math.round(s.planned_volume_m3).toLocaleString('en-US')}</td>` +
       `<td>${Math.round(s.remaining_shortfall_volume_m3).toLocaleString('en-US')}</td>` +
       `<td>${(100 * s.compliance_fraction).toFixed(1)}</td><td>${(s.total_cost_hcu / 1000).toFixed(0)}</td></tr>`;
   }
-  el.innerHTML = html + '</table><p class="hint">Evaluated on the simulated bed at the end of the planning horizon. ' +
-    'Oracle = perfect foresight (upper bound). Costs are hypothetical.</p>';
+  el.innerHTML = html + '</table><p>Evaluated on the simulated seabed at the end of the planning horizon. ' +
+    'Perfect foresight is an upper bound, not a usable strategy. Costs are hypothetical.</p>';
 }
