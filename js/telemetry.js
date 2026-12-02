@@ -1,5 +1,5 @@
 // Telemetry computed from the exported arrays for the selected time step. No hard-coded values.
-import { slice } from './data-loader.js';
+import { slice } from './data-loader.js?v=202612021202';
 
 const fmt = (v, d = 2, unit = '') => (Number.isFinite(v) ? `${v.toFixed(d)}${unit ? ' ' + unit : ''}` : 'n/a');
 

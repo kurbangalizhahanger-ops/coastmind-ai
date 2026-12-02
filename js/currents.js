@@ -3,7 +3,7 @@
 // time-lapsed by TIME_LAPSE (1 s of animation = TIME_LAPSE s of model time).
 // Arrows: one glyph every STRIDE cells, length proportional to |U|.
 import * as THREE from 'three';
-import { colorAt } from './heatmap.js';
+import { colorAt } from './heatmap.js?v=202612021202';
 
 export const TIME_LAPSE = 300;
 const N_PARTICLES = 2500;

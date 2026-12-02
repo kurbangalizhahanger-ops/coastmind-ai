@@ -2,7 +2,7 @@
 // cut-away side walls ("block diagram") showing a schematic sediment column.
 // Heights and vertex colours are updated in place when the layer or time changes.
 import * as THREE from 'three';
-import { colorAt } from './heatmap.js';
+import { colorAt } from './heatmap.js?v=202612021202';
 
 const BASE_Z = -18;   // bottom of the block [m, MSL]
 
