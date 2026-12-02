@@ -1,5 +1,5 @@
-// Port structures derived from the exported masks: breakwaters, terminal blocks with
-// simple quay cranes, navigation-channel outline and the dredging exclusion zone.
+// Port structures derived from the exported masks: rock breakwaters, a flat concrete
+// terminal apron, the navigation-channel outline and the dredging exclusion zone.
 // These are schematic context objects; their positions come from the data masks.
 import * as THREE from 'three';
 
@@ -18,7 +18,7 @@ export class Harbour {
     this.clear();
     const { nx, ny, dx, dy, masks } = S;
     const bwMat = new THREE.MeshStandardMaterial({ color: 0x9a948a, roughness: 1.0, flatShading: true });
-    const termMat = new THREE.MeshStandardMaterial({ color: 0x2c4a6b, roughness: 0.6, metalness: 0.2 });
+    const termMat = new THREE.MeshStandardMaterial({ color: 0x80858c, roughness: 0.92 });   // concrete
     const box = new THREE.BoxGeometry(dx * 0.1, 1, dy * 0.1);
     const rock = new THREE.DodecahedronGeometry(dx * 0.062, 0);   // armour-stone look
     const bwCells = [], termCells = [];
@@ -52,49 +52,23 @@ export class Harbour {
     });
     this.group.add(bw, stones);
 
-    // terminal: low platform + a few crane silhouettes along the quay (schematic)
-    const tm = new THREE.InstancedMesh(box, termMat, termCells.length);
-    termCells.forEach(([i, j], n) => {
-      const zb = S.zb0[j * nx + i];
-      m.makeScale(1, 1.2, 1).setPosition(stage.sx(S.x0 + (i + 0.5) * dx), stage.sy(zb) + 0.6,
-        stage.sz(S.y0 + (j + 0.5) * dy));
-      tm.setMatrixAt(n, m);
-    });
-    this.group.add(tm);
-    // container stacks on the terminal (schematic)
-    const boxC = new THREE.BoxGeometry(dx * 0.05, 1, dy * 0.022);
-    const palette = [0xc0392b, 0x2e86c1, 0x27ae60, 0xd68910, 0x7d3c98, 0xbfc9ca];
-    const stacks = termCells.filter((c, n) => n % 3 === 1);
-    const cm = new THREE.InstancedMesh(boxC, new THREE.MeshStandardMaterial({ roughness: 0.7 }), Math.max(stacks.length * 3, 1));
-    const colr = new THREE.Color();
-    let nc = 0;
-    stacks.forEach(([i, j], n) => {
-      const zb = S.zb0[j * nx + i];
-      for (let s = 0; s < 3; s++) {
-        const hgt = 1 + ((n + s) % 3);
-        m.makeScale(1, hgt * 0.6, 1).setPosition(stage.sx(S.x0 + (i + 0.5) * dx), stage.sy(zb) + 1.2 + hgt * 0.3,
-          stage.sz(S.y0 + (j + 0.25 + 0.25 * s) * dy));
-        cm.setMatrixAt(nc, m);
-        cm.setColorAt(nc, colr.setHex(palette[(n * 3 + s) % palette.length]));
-        nc++;
-      }
-    });
-    cm.count = nc;
-    this.group.add(cm);
+    // terminal: one flat concrete apron over the terminal cells, with a quay-edge line
+    // on the basin side. Deliberately schematic (no cranes or containers): the model
+    // contains no information about terminal equipment.
     if (termCells.length) {
-      const jq = Math.min(...termCells.map((c) => c[1]));
-      const quay = termCells.filter((c) => c[1] === jq).map((c) => c[0]);
-      const craneMat = new THREE.MeshStandardMaterial({ color: 0xd69e2e, roughness: 0.5 });
-      for (let q = 0; q < quay.length; q += 4) {
-        const i = quay[q];
-        const x = stage.sx(S.x0 + (i + 0.5) * dx), z = stage.sz(S.y0 + (jq + 0.5) * dy);
-        const y0 = stage.sy(S.zb0[jq * nx + i]) + 1.2;
-        const tower = new THREE.Mesh(new THREE.BoxGeometry(0.8, 9, 0.8), craneMat);
-        tower.position.set(x, y0 + 4.5, z);
-        const boom = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 9), craneMat);
-        boom.position.set(x, y0 + 8.7, z + 3);
-        this.group.add(tower, boom);
-      }
+      const is = termCells.map((c) => c[0]), js = termCells.map((c) => c[1]);
+      const i0 = Math.min(...is), i1 = Math.max(...is), j0 = Math.min(...js), j1 = Math.max(...js);
+      let zTop = -Infinity;
+      for (const [i, j] of termCells) zTop = Math.max(zTop, S.zb0[j * nx + i]);
+      const xa = stage.sx(S.x0 + i0 * dx), xb = stage.sx(S.x0 + (i1 + 1) * dx);
+      const za = stage.sz(S.y0 + j0 * dy), zb = stage.sz(S.y0 + (j1 + 1) * dy);
+      const top = stage.sy(zTop) + 0.25, bottom = stage.sy(-2);
+      const apron = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(xb - xa), top - bottom, Math.abs(zb - za)), termMat);
+      apron.position.set((xa + xb) / 2, (top + bottom) / 2, (za + zb) / 2);
+      this.group.add(apron);
+      const edge = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(xa, top + 0.02, za), new THREE.Vector3(xb, top + 0.02, za)]);
+      this.group.add(new THREE.Line(edge, new THREE.LineBasicMaterial({ color: 0xd9dee4 })));
     }
     this.buildOutlines();
   }
