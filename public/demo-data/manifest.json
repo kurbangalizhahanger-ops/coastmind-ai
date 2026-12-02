@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0",
+  "project": "CoastMind AI",
+  "project_version": "0.1.0",
+  "generated_utc": "2026-12-02T09:09:27Z",
+  "data_nature": "SYNTHETIC model output for a HYPOTHETICAL port",
+  "scenarios": [
+    {
+      "id": "S1",
+      "description": "Calm conditions",
+      "file": "S1.json",
+      "size_bytes": 1172999
+    },
+    {
+      "id": "S2",
+      "description": "Weak currents and low waves",
+      "file": "S2.json",
+      "size_bytes": 1172996
+    },
+    {
+      "id": "S3",
+      "description": "Moderate currents and moderate waves",
+      "file": "S3.json",
+      "size_bytes": 1173075
+    },
+    {
+      "id": "S4",
+      "description": "Strong currents and moderate waves",
+      "file": "S4.json",
+      "size_bytes": 1173287
+    },
+    {
+      "id": "S5",
+      "description": "Moderate currents and stronger waves",
+      "file": "S5.json",
+      "size_bytes": 1173288
+    },
+    {
+      "id": "S6",
+      "description": "Variable conditions: a storm passes through the simulation window",
+      "file": "S6.json",
+      "size_bytes": 1173312
+    }
+  ],
+  "model_metrics_heldout": [
+    {
+      "split": "test",
+      "region": "all",
+      "model": "persistence",
+      "rmse": 0.06073303,
+      "mae": 0.01828197,
+      "r2": -0.02149283
+    },
+    {
+      "split": "test",
+      "region": "navigation",
+      "model": "persistence",
+      "rmse": 0.08891308,
+      "mae": 0.01709537,
+      "r2": -0.03332916
+    },
+    {
+      "split": "test",
+      "region": "all",
+      "model": "exner_extrapolation",
+      "rmse": 0.01602395,
+      "mae": 0.002427804,
+      "r2": 0.928891
+    },
+    {
+      "split": "test",
+      "region": "navigation",
+      "model": "exner_extrapolation",
+      "rmse": 0.01009675,
+      "mae": 0.001374192,
+      "r2": 0.9866749
+    },
+    {
+      "split": "test",
+      "region": "all",
+      "model": "ridge",
+      "rmse": 0.0323328,
+      "mae": 0.009513933,
+      "r2": 0.7104844
+    },
+    {
+      "split": "test",
+      "region": "navigation",
+      "model": "ridge",
+      "rmse": 0.04577904,
+      "mae": 0.009562832,
+      "r2": 0.7260693
+    },
+    {
+      "split": "test",
+      "region": "all",
+      "model": "random_forest",
+      "rmse": 0.01816153,
+      "mae": 0.002893064,
+      "r2": 0.9086539
+    },
+    {
+      "split": "test",
+      "region": "navigation",
+      "model": "random_forest",
+      "rmse": 0.01285291,
+      "mae": 0.001732881,
+      "r2": 0.9784071
+    },
+    {
+      "split": "test",
+      "region": "all",
+      "model": "xgboost",
+      "rmse": 0.03172078,
+      "mae": 0.004443211,
+      "r2": 0.7213409
+    },
+    {
+      "split": "test",
+      "region": "navigation",
+      "model": "xgboost",
+      "rmse": 0.05206001,
+      "mae": 0.005551655,
+      "r2": 0.6457452
+    },
+    {
+      "split": "test",
+      "region": "all",
+      "model": "hybrid_random_forest",
+      "rmse": 0.0147252,
+      "mae": 0.002249848,
+      "r2": 0.9399507
+    },
+    {
+      "split": "test",
+      "region": "navigation",
+      "model": "hybrid_random_forest",
+      "rmse": 0.006114547,
+      "mae": 0.0007817948,
+      "r2": 0.9951131
+    },
+    {
+      "split": "test",
+      "region": "all",
+      "model": "hybrid_xgboost",
+      "rmse": 0.01493801,
+      "mae": 0.002564272,
+      "r2": 0.9382025
+    },
+    {
+      "split": "test",
+      "region": "navigation",
+      "model": "hybrid_xgboost",
+      "rmse": 0.009660506,
+      "mae": 0.001215082,
+      "r2": 0.9878015
+    },
+    {
+      "split": "ood_test",
+      "region": "all",
+      "model": "persistence",
+      "rmse": 0.08101491,
+      "mae": 0.03053168,
+      "r2": -0.07445143
+    },
+    {
+      "split": "ood_test",
+      "region": "navigation",
+      "model": "persistence",
+      "rmse": 0.1279946,
+      "mae": 0.02938238,
+      "r2": -0.0501957
+    },
+    {
+      "split": "ood_test",
+      "region": "all",
+      "model": "exner_extrapolation",
+      "rmse": 0.02104524,
+      "mae": 0.004027996,
+      "r2": 0.9274955
+    },
+    {
+      "split": "ood_test",
+      "region": "navigation",
+      "model": "exner_extrapolation",
+      "rmse": 0.0183865,
+      "mae": 0.003179757,
+      "r2": 0.9783287
+    },
+    {
+      "split": "ood_test",
+      "region": "all",
+      "model": "ridge",
+      "rmse": 0.04248419,
+      "mae": 0.01488653,
+      "r2": 0.7045312
+    },
+    {
+      "split": "ood_test",
+      "region": "navigation",
+      "model": "ridge",
+      "rmse": 0.0653001,
+      "mae": 0.01536407,
+      "r2": 0.7266526
+    },
+    {
+      "split": "ood_test",
+      "region": "all",
+      "model": "random_forest",
+      "rmse": 0.02541184,
+      "mae": 0.005529307,
+      "r2": 0.8942868
+    },
+    {
+      "split": "ood_test",
+      "region": "navigation",
+      "model": "random_forest",
+      "rmse": 0.02995067,
+      "mae": 0.004652189,
+      "r2": 0.9424957
+    },
+    {
+      "split": "ood_test",
+      "region": "all",
+      "model": "xgboost",
+      "rmse": 0.04475701,
+      "mae": 0.008314735,
+      "r2": 0.6720716
+    },
+    {
+      "split": "ood_test",
+      "region": "navigation",
+      "model": "xgboost",
+      "rmse": 0.0853021,
+      "mae": 0.01183843,
+      "r2": 0.5335483
+    },
+    {
+      "split": "ood_test",
+      "region": "all",
+      "model": "hybrid_random_forest",
+      "rmse": 0.02041648,
+      "mae": 0.004138073,
+      "r2": 0.9317632
+    },
+    {
+      "split": "ood_test",
+      "region": "navigation",
+      "model": "hybrid_random_forest",
+      "rmse": 0.01628769,
+      "mae": 0.002617832,
+      "r2": 0.9829938
+    },
+    {
+      "split": "ood_test",
+      "region": "all",
+      "model": "hybrid_xgboost",
+      "rmse": 0.02193535,
+      "mae": 0.005702679,
+      "r2": 0.9212327
+    },
+    {
+      "split": "ood_test",
+      "region": "navigation",
+      "model": "hybrid_xgboost",
+      "rmse": 0.01673735,
+      "mae": 0.002727685,
+      "r2": 0.9820419
+    }
+  ],
+  "schema_doc": "docs/json_schema.md"
+}
