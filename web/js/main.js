@@ -1,13 +1,13 @@
 // CoastMind AI digital twin - application entry point.
-import { loadManifest, loadScenario, slice, DataError } from './data-loader.js';
-import { Stage } from './scene.js';
-import { Terrain } from './terrain.js';
-import { Harbour } from './harbor.js';
-import { Currents, TIME_LAPSE } from './currents.js';
-import { Water } from './waves.js';
-import { drawLegend, symLimit } from './heatmap.js';
-import { computeTelemetry, renderTelemetry, renderAISkill, renderDredgeTable } from './telemetry.js';
-import { Controls } from './controls.js';
+import { loadManifest, loadScenario, slice, DataError } from './data-loader.js?v=202612021202';
+import { Stage } from './scene.js?v=202612021202';
+import { Terrain } from './terrain.js?v=202612021202';
+import { Harbour } from './harbor.js?v=202612021202';
+import { Currents, TIME_LAPSE } from './currents.js?v=202612021202';
+import { Water } from './waves.js?v=202612021202';
+import { drawLegend, symLimit } from './heatmap.js?v=202612021202';
+import { computeTelemetry, renderTelemetry, renderAISkill, renderDredgeTable } from './telemetry.js?v=202612021202';
+import { Controls } from './controls.js?v=202612021202';
 
 const DATA_BASE = 'public/demo-data';
 const statusEl = document.getElementById('status');

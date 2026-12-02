@@ -33,6 +33,9 @@ git push -u origin main
 **are** committed, because the website needs them.
 
 ## 2. Configure Pages (used for this repository: `gh-pages` branch)
+Before publishing a change to `web/`, run `python scripts/stamp_web_version.py`. It adds a version tag
+(`?v=...`) to every CSS/JS link so browsers never mix cached old files with new ones.
+
 Pages serves the root of a branch, so the contents of `web/` are pushed to a separate `gh-pages` branch:
 
 ```powershell
