@@ -44,7 +44,7 @@ export class Controls {
   }
 
   populateScenarios(list) {
-    this.el.scenario.innerHTML = list.map((s) => `<option value="${s.id}">${s.id} - ${s.description}</option>`).join('');
+    this.el.scenario.innerHTML = list.map((s) => `<option value="${s.id}">${s.id} · ${s.description}</option>`).join('');
   }
 
   populateModels(names, selected) {
@@ -53,11 +53,23 @@ export class Controls {
     this.state.model = selected;
   }
 
+  /** Tick labels under the timeline: morphological day of each snapshot. */
+  setTicks(morphDays) {
+    const el = document.getElementById('timeline-ticks');
+    if (!el) return;
+    const n = morphDays.length;
+    const step = n > 9 ? 2 : 1;
+    el.innerHTML = morphDays.map((d, i) => (i % step === 0 || i === n - 1)
+      ? `<span style="left:${(100 * i) / Math.max(n - 1, 1)}%">${d.toFixed(1)} d</span>` : '').join('');
+  }
+
   setTimeRange(nt) {
     this.el.timeline.max = String(nt - 1);
     if (this.state.t > nt - 1) this.state.t = 0;
     this.el.timeline.value = String(this.state.t);
   }
 
-  setReadout(text) { this.el.readout.textContent = text; }
+  setReadout(main, sub) {
+    this.el.readout.innerHTML = `<div class="t1">${main}</div><div class="t2">${sub || ''}</div>`;
+  }
 }

@@ -38,9 +38,9 @@ export class Stage {
     this.scene.background = skyTexture();
     this.scene.fog = new THREE.Fog(0x0b1828, 600, 1400);
     this.camera = new THREE.PerspectiveCamera(45, 1, 1, 4000);
-    this.camera.position.set(-170, 230, 330);
+    this.camera.position.set(-125, 175, 250);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-    this.controls.target.set(0, -10, -20);
+    this.controls.target.set(8, -12, -10);
     this.controls.maxPolarAngle = Math.PI * 0.49;
     this.controls.enableDamping = true;
 
