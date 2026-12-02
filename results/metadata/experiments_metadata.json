@@ -1,0 +1,20 @@
+{
+  "generated_by": "scripts/run_experiments.py",
+  "plan_start_snapshot": 4,
+  "plan_horizon_snapshots": 4,
+  "safety_margins_m": {
+    "hybrid_random_forest": 0.0004193429254089066,
+    "random_forest": 0.000626740049263481,
+    "xgboost": 0.001216024171676014
+  },
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "wall_time_s": 9.38455749998684,
+  "max_speed_S3_ms": 0.7297326326370239
+}

@@ -1,0 +1,106 @@
+{
+  "split": {
+    "train": [
+      "id_001",
+      "id_002",
+      "id_003",
+      "id_005",
+      "id_007",
+      "id_008",
+      "id_009",
+      "id_011",
+      "id_013",
+      "id_014",
+      "id_015",
+      "id_016",
+      "id_017",
+      "id_018",
+      "id_021",
+      "id_023",
+      "id_024",
+      "id_025",
+      "id_026",
+      "id_027",
+      "id_029",
+      "id_030",
+      "id_031",
+      "id_032",
+      "id_033",
+      "id_034",
+      "id_035",
+      "id_038",
+      "id_041",
+      "id_042",
+      "id_043",
+      "id_045",
+      "id_046",
+      "id_047"
+    ],
+    "validation": [
+      "id_004",
+      "id_006",
+      "id_012",
+      "id_019",
+      "id_036",
+      "id_039",
+      "id_040"
+    ],
+    "test": [
+      "id_000",
+      "id_010",
+      "id_020",
+      "id_022",
+      "id_028",
+      "id_037",
+      "id_044"
+    ],
+    "ood_test": [
+      "ood_000",
+      "ood_001",
+      "ood_002",
+      "ood_003",
+      "ood_004",
+      "ood_005",
+      "ood_006",
+      "ood_007"
+    ]
+  },
+  "n_rows": {
+    "train": 218154,
+    "validation": 74578,
+    "test": 598542,
+    "ood_test": 687077
+  },
+  "train_time_s": {
+    "persistence": 1.9999861251562834e-06,
+    "exner_extrapolation": 1.4999968698248267e-06,
+    "ridge": 0.09526579998782836,
+    "random_forest": 51.038873899989994,
+    "xgboost": 2.4740910999971675,
+    "hybrid_random_forest": 53.436170699991635,
+    "hybrid_xgboost": 2.831058199997642
+  },
+  "xgboost_best_iteration": 174,
+  "validation_rmse_navigation_m": {
+    "persistence": 0.013297512643093853,
+    "exner_extrapolation": 0.0008732809675973503,
+    "ridge": 0.00679098214293065,
+    "random_forest": 0.000626740049263481,
+    "xgboost": 0.001216024171676014,
+    "hybrid_random_forest": 0.0004193429254089066,
+    "hybrid_xgboost": 0.0004619761131109307
+  },
+  "uncertainty": {
+    "test_random_forest_coverage_95": 0.9892171309615699,
+    "test_random_forest_coverage_68": 0.9406106839620277,
+    "test_hybrid_random_forest_coverage_95": 0.9669363219289541,
+    "test_hybrid_random_forest_coverage_68": 0.8771147221080559,
+    "ood_test_random_forest_coverage_95": 0.9820864328161182,
+    "ood_test_random_forest_coverage_68": 0.9173979044561236,
+    "ood_test_hybrid_random_forest_coverage_95": 0.9708446069363404,
+    "ood_test_hybrid_random_forest_coverage_68": 0.9104379858443813
+  },
+  "lstm": "LSTM trained on 40800 sequences (L=4), 24 epochs",
+  "total_time_s": 256.7833336999902,
+  "notes": "All metrics computed on held-out scenarios. Data are synthetic model output."
+}

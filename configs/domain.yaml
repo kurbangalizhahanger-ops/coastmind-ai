@@ -1,0 +1,71 @@
+# CoastMind AI - computational domain and hypothetical port layout
+# ---------------------------------------------------------------
+# IMPORTANT: this is a HYPOTHETICAL port. It is NOT based on survey data of any
+# real harbour. All geometry values below are design assumptions chosen to give
+# a plausible small sandy-coast port with a dredged approach channel.
+#
+# Coordinate convention (local model frame):
+#   x  -> alongshore, metres, increasing to the east
+#   y  -> cross-shore, metres, increasing towards land (y = 0 is the offshore boundary)
+#   z  -> vertical, metres, positive UP, relative to the model vertical datum
+#
+# All lengths in metres (m), elevations in metres relative to MODEL_MSL.
+
+grid:
+  nx: 60            # number of cells in x [-]
+  ny: 60            # number of cells in y [-]
+  dx: 50.0          # cell size in x [m]
+  dy: 50.0          # cell size in y [m]
+  x0: 0.0           # x of the domain's south-west corner in the local frame [m]
+  y0: 0.0           # y of the domain's south-west corner in the local frame [m]
+  rotation_deg: 0.0 # rotation of local x-axis from projected East, counter-clockwise [deg]
+
+reference_systems:
+  horizontal_crs: "LOCAL:CoastMind-hypothetical (planar metres, no geodetic anchor)"
+  vertical_datum: "MODEL_MSL"             # hypothetical mean sea level, z = 0
+  chart_datum_name: "MODEL_CD"            # hypothetical chart datum
+  chart_datum_below_msl_m: 1.0            # CD lies 1.0 m below MODEL_MSL (assumption, ~lowest tide)
+
+bathymetry:
+  offshore_bed_elevation_m: -14.0   # bed elevation at y = 0 [m]
+  shoreline_y_m: 2400.0             # y where natural bed reaches 0 m (MSL) [m]
+  beach_slope: 0.02                 # landward slope above MSL [m/m]
+  land_max_elevation_m: 6.0         # cap for land elevation [m]
+  solid_threshold_elevation_m: 2.5  # cells at or above this elevation are treated as non-flooding land [m]
+  perturbation:
+    amplitude_m: 0.15               # std. dev. of smooth random bed perturbation [m]
+    length_scale_m: 250.0           # Gaussian smoothing length of the perturbation [m]
+    seed: 42
+
+harbour:
+  basin: {x_min: 1100.0, x_max: 1900.0, y_min: 1850.0, y_max: 2700.0, bed_elevation_m: -12.0}
+  entrance: {x_min: 1400.0, x_max: 1600.0, y_min: 1800.0, y_max: 1850.0}
+  breakwater_crest_elevation_m: 4.0
+  breakwaters:
+    - {name: west_arm,        x_min: 1050.0, x_max: 1100.0, y_min: 1800.0, y_max: 2500.0}
+    - {name: east_arm,        x_min: 1900.0, x_max: 1950.0, y_min: 1800.0, y_max: 2500.0}
+    - {name: south_west_head, x_min: 1050.0, x_max: 1400.0, y_min: 1800.0, y_max: 1850.0}
+    - {name: south_east_head, x_min: 1600.0, x_max: 1950.0, y_min: 1800.0, y_max: 1850.0}
+  terminal: {x_min: 1100.0, x_max: 1900.0, y_min: 2700.0, y_max: 2950.0}   # used for display only
+
+channel:
+  x_min: 1400.0
+  x_max: 1600.0
+  y_min: 300.0
+  y_max: 1850.0
+  bed_elevation_m: -12.0          # design dredged level, relative to MODEL_MSL
+
+exclusion_zones:
+  - name: hypothetical_cable_crossing
+    reason: "Hypothetical buried power cable: no dredging permitted (illustrative constraint)"
+    x_min: 1400.0
+    x_max: 1500.0
+    y_min: 1000.0
+    y_max: 1150.0
+
+environmental_sensitivity:
+  # Hypothetical sensitive habitat west of the channel; dredging nearby is penalised
+  # (penalty weight decays with distance). Illustrative only.
+  habitat_center_m: [1150.0, 900.0]
+  habitat_radius_m: 250.0
+  penalty_decay_length_m: 300.0

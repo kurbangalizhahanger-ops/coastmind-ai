@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoastMind AI - Coastal Waterway Digital Twin</title>
+  <meta name="description" content="Educational coastal digital twin: shallow-water hydrodynamics, sediment transport, ML seabed prediction and dredging decision support (synthetic data, hypothetical port).">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">&#9672;</span>
+      <div>
+        <h1>COASTMIND AI</h1>
+        <p>Coastal waterway digital twin &middot; hydrodynamics &middot; sediment &middot; ML &middot; dredging</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge warn" title="All data are numerical model output for a hypothetical port">SYNTHETIC DATA &middot; HYPOTHETICAL PORT</span>
+      <span class="badge" id="badge-version">schema &ndash;</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left" id="controls">
+      <section>
+        <h2>Scenario</h2>
+        <select id="scenario-select" aria-label="Scenario"></select>
+        <p class="hint" id="scenario-desc">Loading&hellip;</p>
+      </section>
+
+      <section>
+        <h2>Seabed layer</h2>
+        <div class="seg" role="radiogroup" id="seabed-mode">
+          <button data-mode="initial">Initial</button>
+          <button data-mode="simulated" class="on">Simulated</button>
+          <button data-mode="ai">AI prediction</button>
+        </div>
+        <label class="row">AI model
+          <select id="model-select" aria-label="AI model"></select>
+        </label>
+      </section>
+
+      <section>
+        <h2>Colour map</h2>
+        <div class="stack" id="color-mode">
+          <label><input type="radio" name="color" value="natural" checked> Natural view (water depth colour)</label>
+          <label><input type="radio" name="color" value="depth"> Bed elevation</label>
+          <label><input type="radio" name="color" value="change"> Seabed change (erosion + deposition)</label>
+          <label><input type="radio" name="color" value="erosion"> Erosion heatmap</label>
+          <label><input type="radio" name="color" value="deposition"> Deposition heatmap</label>
+          <label><input type="radio" name="color" value="ai_error"> AI error vs simulation</label>
+          <label><input type="radio" name="color" value="uncertainty"> AI ensemble spread</label>
+          <label><input type="radio" name="color" value="dredging"> Dredging plan (cut depth)</label>
+          <label><input type="radio" name="color" value="compliance"> Navigation depth margin</label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Overlays</h2>
+        <div class="stack">
+          <label><input type="checkbox" id="tg-particles" checked> Current particles</label>
+          <label><input type="checkbox" id="tg-vectors"> Current vectors</label>
+          <label><input type="checkbox" id="tg-water" checked> Water surface</label>
+          <label><input type="checkbox" id="tg-waves" checked> Wave display</label>
+          <label><input type="checkbox" id="tg-dredge" checked> Dredging zones</label>
+          <label><input type="checkbox" id="tg-harbour" checked> Port structures</label>
+        </div>
+        <label class="row">Vertical exaggeration
+          <input type="range" id="exag" min="3" max="40" step="1" value="15">
+          <output id="exag-out">15&times;</output>
+        </label>
+      </section>
+
+      <section class="legend-box">
+        <h2>Legend</h2>
+        <canvas id="legend" width="240" height="18"></canvas>
+        <div class="legend-labels"><span id="leg-min">&ndash;</span><span id="leg-title">&ndash;</span><span id="leg-max">&ndash;</span></div>
+        <p class="hint" id="leg-note"></p>
+      </section>
+    </aside>
+
+    <section class="viewport" id="viewport">
+      <div id="status" class="status">Loading scenario data&hellip;</div>
+      <div class="overlay-info" id="overlay-info"></div>
+    </section>
+
+    <aside class="panel right" id="telemetry">
+      <h2>Telemetry</h2>
+      <div class="tele" id="tele-grid"></div>
+      <h2>AI model skill (this scenario)</h2>
+      <div class="tele small" id="ai-skill"></div>
+      <h2>Dredging strategies <span class="unit">(HCU = hypothetical cost units)</span></h2>
+      <div id="dredge-table" class="table-wrap"></div>
+    </aside>
+  </main>
+
+  <footer class="timeline">
+    <div class="buttons">
+      <button id="btn-play" title="Start playback">&#9654; Play</button>
+      <button id="btn-pause" title="Pause">&#10074;&#10074; Pause</button>
+      <button id="btn-reset" title="Reset to first snapshot">&#8634; Reset</button>
+      <label>Speed
+        <select id="speed">
+          <option value="0.5">0.5&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="2">2&times;</option>
+          <option value="4">4&times;</option>
+        </select>
+      </label>
+    </div>
+    <input type="range" id="timeline" min="0" max="0" step="1" value="0" aria-label="Timeline">
+    <div class="time-readout" id="time-readout">t = &ndash;</div>
+  </footer>
+
+  <noscript><p class="status">This digital twin needs JavaScript and WebGL.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+# CoastMind AI - environmental scenarios
+# ------------------------------------
+# All values are ASSUMED, representative conditions for a hypothetical
+# micro-tidal sandy coast with a moderate wave climate. They are not derived
+# from measurements at any real site.
+#
+# Units:
+#   tidal_amplitude_m          [m]   amplitude of the M2-like tide at the offshore boundary
+#   mean_level_m               [m]   storm surge / mean level offset relative to MODEL_MSL
+#   current_speed_ms           [m/s] alongshore inflow speed prescribed at the upstream boundary
+#   current_direction_deg      [deg] direction the current flows TOWARD, counter-clockwise from +x (east)
+#   wind_speed_ms              [m/s] 10-m wind speed
+#   wind_direction_deg         [deg] direction the wind blows TOWARD, counter-clockwise from +x
+#   wave_height_m              [m]   offshore significant wave height Hs
+#   wave_period_s              [s]   peak wave period Tp
+#   wave_direction_deg         [deg] direction waves travel TOWARD, counter-clockwise from +x (90 = shoreward)
+#   d50_m                      [m]   median grain size
+#   manning_n                  [s/m^(1/3)]
+#   offshore_bed_elevation_m   [m]
+#   perturbation_amplitude_m   [m]   amplitude of random initial bed perturbation
+#
+# Time-varying forcing: any forcing value may be given as a list of [time_s, value]
+# pairs; values are linearly interpolated in time (used by S6).
+
+defaults: &defaults
+  tidal_amplitude_m: 0.6
+  mean_level_m: 0.0
+  current_speed_ms: 0.5
+  current_direction_deg: 0.0
+  wind_speed_ms: 6.0
+  wind_direction_deg: 90.0
+  wave_height_m: 1.0
+  wave_period_s: 8.0
+  wave_direction_deg: 90.0
+  d50_m: 2.0e-4
+  manning_n: 0.022
+  offshore_bed_elevation_m: -14.0
+  perturbation_amplitude_m: 0.15
+  perturbation_seed: 42
+
+named_scenarios:
+  S1:
+    description: "Calm conditions"
+    <<: *defaults
+    current_speed_ms: 0.05
+    wind_speed_ms: 2.0
+    wave_height_m: 0.2
+    wave_period_s: 5.0
+  S2:
+    description: "Weak currents and low waves"
+    <<: *defaults
+    current_speed_ms: 0.3
+    wind_speed_ms: 5.0
+    wave_height_m: 0.5
+    wave_period_s: 6.0
+  S3:
+    description: "Moderate currents and moderate waves"
+    <<: *defaults
+    current_speed_ms: 0.6
+    wind_speed_ms: 8.0
+    wave_height_m: 1.0
+    wave_period_s: 8.0
+  S4:
+    description: "Strong currents and moderate waves"
+    <<: *defaults
+    current_speed_ms: 1.0
+    wind_speed_ms: 10.0
+    wave_height_m: 1.0
+    wave_period_s: 8.0
+  S5:
+    description: "Moderate currents and stronger waves"
+    <<: *defaults
+    current_speed_ms: 0.6
+    wind_speed_ms: 12.0
+    wave_height_m: 2.0
+    wave_period_s: 10.0
+  S6:
+    description: "Variable conditions: a storm passes through the simulation window"
+    <<: *defaults
+    current_speed_ms: [[0, 0.3], [9000, 0.9], [16200, 0.9], [25200, 0.3]]
+    wind_speed_ms: [[0, 5.0], [9000, 15.0], [16200, 15.0], [25200, 5.0]]
+    wave_height_m: [[0, 0.5], [9000, 2.0], [16200, 2.0], [25200, 0.5]]
+    wave_period_s: [[0, 6.0], [9000, 10.0], [16200, 10.0], [25200, 6.0]]
+
+# Parameter ranges for the machine-learning dataset (Latin hypercube sampling).
+# Justification (assumptions, see reports/methodology.md section 5):
+#  - tide amplitude 0.3-1.0 m: micro-tidal coast (spring range < 2 m)
+#  - currents 0-0.9 m/s: typical tide/wind-driven alongshore currents on open sandy coasts
+#  - Hs 0.2-2.2 m, Tp 4-11 s: everyday to moderate-storm wind-sea/swell
+#  - d50 0.12-0.45 mm: fine to medium sand, inside the 0.1-2 mm range of the SvR formula
+#  - Manning n 0.018-0.030: commonly used range for sandy beds
+dataset:
+  seed: 2024
+  n_in_distribution: 48
+  n_out_of_distribution: 8
+  ranges:
+    tidal_amplitude_m: [0.3, 1.0]
+    mean_level_m: [-0.2, 0.4]
+    current_speed_ms: [0.0, 0.9]
+    current_direction_offset_deg: [-20.0, 20.0]   # added to 0 (east) or 180 (west)
+    wind_speed_ms: [0.0, 16.0]
+    wind_direction_deg: [0.0, 360.0]
+    wave_height_m: [0.2, 2.2]
+    wave_period_s: [4.0, 11.0]
+    wave_direction_offset_deg: [-30.0, 30.0]      # added to 90 (shoreward)
+    d50_m: [1.2e-4, 4.5e-4]
+    manning_n: [0.018, 0.030]
+    offshore_bed_elevation_m: [-16.0, -11.0]
+    perturbation_amplitude_m: [0.0, 0.4]
+  # Out-of-distribution test set: ONLY current speed is pushed outside the training range.
+  ood_overrides:
+    current_speed_ms: [0.95, 1.25]

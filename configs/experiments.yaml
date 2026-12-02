@@ -1,0 +1,67 @@
+# CoastMind AI - machine learning, dredging and experiment settings
+
+ai:
+  seed: 7
+  split:                      # fractions of in-distribution SCENARIOS (never individual cells)
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  horizons_snapshots: [1, 2, 4]   # prediction horizons, in snapshot intervals
+  cells_per_snapshot_train: 150   # random wet cells sampled per snapshot for training rows
+  cells_per_snapshot_eval: null   # null = all wet cells for evaluation
+  plausibility_limit_m: 2.0       # |predicted dz| above this is flagged as implausible [m]
+  random_forest:
+    n_estimators: 200
+    max_depth: 18
+    min_samples_leaf: 5
+    max_features: 0.5
+    n_jobs: -1
+  xgboost:
+    n_estimators: 800
+    learning_rate: 0.05
+    max_depth: 8
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    early_stopping_rounds: 50
+    n_jobs: -1
+  lstm:
+    enabled: true
+    sequence_length: 4
+    hidden_size: 48
+    num_layers: 1
+    epochs: 25
+    batch_size: 1024
+    learning_rate: 0.002
+    cells_per_snapshot: 150
+  sensitivity:
+    rf_max_depth: [6, 10, 14, 18, 24]
+    xgb_max_depth: [4, 6, 8, 10]
+
+dredging:
+  required_charted_depth_m: 10.5     # required navigable depth below chart datum [m] (assumption)
+  advance_maintenance_m: 0.5         # over-depth dredged beyond the requirement [m]
+  trigger_margin_m: 0.3              # threshold strategy dredges cells within this margin of the requirement [m]
+  max_excavation_m: 1.5              # maximum dredge cut per cell per campaign [m]
+  capacity_m3: 60000.0               # campaign dredging capacity [m^3] (assumption)
+  budget_hcu: 900000.0               # campaign budget in HYPOTHETICAL cost units
+  ai_safety_factor_rmse: 1.0         # AI plan adds k x validation RMSE as a safety margin [-]
+  cost:                              # HYPOTHETICAL cost model (not real prices)
+    unit_cost_hcu_per_m3: 12.0
+    mobilisation_hcu: 50000.0
+    reactive_unit_cost_multiplier: 1.5   # unplanned/emergency dredging assumed 50% more expensive
+    environmental_lambda: 1.0            # weight of environmental penalty in objective [-]
+    environmental_unit_penalty_hcu_per_m3: 20.0   # penalty per m^3 at full sensitivity
+    shortfall_penalty_hcu_per_m3: 500.0  # LP penalty for leaving required depth unmet
+  plan_start_snapshot: 4
+  plan_horizon_snapshots: 4
+
+sensitivity:
+  duration_s: 14400.0          # shorter runs for sensitivity studies (4 h incl. spin-up)
+  base_scenario: S3
+  grid_sizes: [60, 90, 120]
+  cfl_values: [0.2, 0.3, 0.45]
+  manning_n: [0.018, 0.022, 0.026, 0.030]
+  d50_m: [1.5e-4, 2.0e-4, 3.0e-4, 4.5e-4]
+  theta_cr_factor: [0.8, 1.0, 1.2]
+  current_speed_ms: [0.3, 0.6, 0.9]

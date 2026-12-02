@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+# Large generated files (regenerate with scripts/run_all.py)
+data/synthetic/scenarios/*.nc
+data/processed/*.parquet
+data/processed/*.npz
+results/models/*.joblib
+results/models/*.json
+results/models/*.pt
+results/scenarios/*.nc
+.DS_Store
+Thumbs.db
+# large prediction tables (regenerate with scripts/train_ai.py); per-scenario S*_*.npz are small and kept
+results/predictions/predictions_*.npz
+results/scenarios/*_single.nc
+
+# local editor/agent settings
+.claude/

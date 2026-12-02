@@ -1,0 +1,13 @@
+{
+  "name": "sample_synthetic_survey",
+  "source": "CoastMind synthetic generator (scripts in data/README.md)",
+  "nature": "synthetic",
+  "horizontal_crs": "LOCAL:CoastMind-hypothetical",
+  "vertical_datum": "MODEL_MSL",
+  "units": "m",
+  "positive": "up",
+  "resolution_m": 10.0,
+  "licence": "MIT (project)",
+  "notes": "Fabricated test raster with a deliberate data gap. NOT a real survey.",
+  "extra": {}
+}

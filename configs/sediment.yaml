@@ -1,0 +1,28 @@
+# CoastMind AI - sediment and morphology parameters (non-cohesive sand)
+
+sediment:
+  d50_m: 2.0e-4            # median grain diameter [m] (fine-medium sand, 0.2 mm)
+  d90_over_d50: 2.0        # d90/d50 ratio [-] (assumed, moderately sorted sand)
+  rho_sediment: 2650.0     # quartz density [kg/m^3]
+  porosity: 0.4            # bed porosity p [-]
+
+transport:
+  # "soulsby_van_rijn": total load (bed + suspended, local equilibrium) for combined
+  #                     waves and currents, sand 0.1-2 mm  (Soulsby, 1997)
+  # "mpm_wong_parker":  bed load only, Meyer-Peter & Mueller as corrected by Wong & Parker (2006);
+  #                     derived for steady unidirectional flow; used here for comparison.
+  formula: "soulsby_van_rijn"
+  svr_z0_m: 0.006          # bed roughness length used by the SvR drag coefficient [m] (Soulsby 1997)
+  bed_slope_coefficient: 1.6   # factor in (1 - 1.6 tan(beta)) slope correction [-]
+  min_depth_m: 0.10        # no transport where h < this [m]
+  theta_cr_factor: 1.0     # multiplier on critical Shields parameter (sensitivity studies) [-]
+  boundary_treatment: "equilibrium"   # open boundaries pass the adjacent cell's transport
+
+morphology:
+  enabled: true
+  morfac: 20.0             # morphological acceleration factor [-] (Roelvink, 2006)
+  max_bed_change_per_step_m: 0.05   # safety limit; exceeding it stops the run [m]
+
+suspended:
+  enabled: false           # optional depth-averaged suspended sediment extension
+  near_bed_concentration_factor: 1.0   # c_b = factor * c (depth-averaged) [-]

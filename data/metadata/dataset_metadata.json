@@ -1,0 +1,525 @@
+{
+  "dataset": "CoastMind AI synthetic morphodynamic dataset",
+  "nature": "SYNTHETIC numerical-model output for a HYPOTHETICAL port. Not observations.",
+  "coastmind_version": "0.1.0",
+  "generator": "scripts/generate_dataset.py",
+  "random_seed": 2024,
+  "n_scenarios": 56,
+  "n_failed": 0,
+  "format": "NetCDF3 (xarray, scipy engine), one file per scenario",
+  "schema_doc": "docs/dataset_schema.md",
+  "simulation": {
+    "spinup_s": 3600.0,
+    "duration_s": 25200.0,
+    "output_interval_s": 1800.0
+  },
+  "morfac": 20.0,
+  "transport_formula": "soulsby_van_rijn",
+  "runs": [
+    {
+      "scenario_id": "id_000",
+      "status": "ok",
+      "wall_s": 47.19699829999445,
+      "n_steps": 25394,
+      "sediment_mass_error_m3": -4.0745362639427185e-10,
+      "water_mass_error_m3": -1.955777406692505e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_000.nc"
+    },
+    {
+      "scenario_id": "id_001",
+      "status": "ok",
+      "wall_s": 49.50469390000217,
+      "n_steps": 26972,
+      "sediment_mass_error_m3": 4.220055416226387e-10,
+      "water_mass_error_m3": 4.6798959374427795e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_001.nc"
+    },
+    {
+      "scenario_id": "id_002",
+      "status": "ok",
+      "wall_s": 46.247435700002825,
+      "n_steps": 25102,
+      "sediment_mass_error_m3": -2.0463630789890885e-12,
+      "water_mass_error_m3": 1.5701516531407833e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_002.nc"
+    },
+    {
+      "scenario_id": "id_003",
+      "status": "ok",
+      "wall_s": 48.62987570000405,
+      "n_steps": 26503,
+      "sediment_mass_error_m3": -1.8474111129762605e-13,
+      "water_mass_error_m3": 1.635635271668434e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_003.nc"
+    },
+    {
+      "scenario_id": "id_004",
+      "status": "ok",
+      "wall_s": 49.234711099998094,
+      "n_steps": 26402,
+      "sediment_mass_error_m3": -5.675246939063072e-10,
+      "water_mass_error_m3": 5.9753801906481385e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_004.nc"
+    },
+    {
+      "scenario_id": "id_005",
+      "status": "ok",
+      "wall_s": 49.703620199994475,
+      "n_steps": 26331,
+      "sediment_mass_error_m3": -1.1641532182693481e-09,
+      "water_mass_error_m3": 3.795139491558075e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_005.nc"
+    },
+    {
+      "scenario_id": "id_006",
+      "status": "ok",
+      "wall_s": 51.56130370000028,
+      "n_steps": 28523,
+      "sediment_mass_error_m3": 9.663381206337363e-12,
+      "water_mass_error_m3": -1.0011717677116394e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_006.nc"
+    },
+    {
+      "scenario_id": "id_007",
+      "status": "ok",
+      "wall_s": 50.298952299999655,
+      "n_steps": 26923,
+      "sediment_mass_error_m3": 1.2514647096395493e-09,
+      "water_mass_error_m3": -8.149072527885437e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_007.nc"
+    },
+    {
+      "scenario_id": "id_008",
+      "status": "ok",
+      "wall_s": 52.008095900004264,
+      "n_steps": 28020,
+      "sediment_mass_error_m3": -9.89530235528946e-10,
+      "water_mass_error_m3": 9.778887033462524e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_008.nc"
+    },
+    {
+      "scenario_id": "id_009",
+      "status": "ok",
+      "wall_s": 51.07533140000305,
+      "n_steps": 27546,
+      "sediment_mass_error_m3": -4.0745362639427185e-10,
+      "water_mass_error_m3": 2.7474015951156616e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_009.nc"
+    },
+    {
+      "scenario_id": "id_010",
+      "status": "ok",
+      "wall_s": 53.1419956000027,
+      "n_steps": 28817,
+      "sediment_mass_error_m3": 1.6298145055770874e-09,
+      "water_mass_error_m3": 4.656612873077393e-10,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_010.nc"
+    },
+    {
+      "scenario_id": "id_011",
+      "status": "ok",
+      "wall_s": 48.208450600002834,
+      "n_steps": 25591,
+      "sediment_mass_error_m3": -1.0477378964424133e-09,
+      "water_mass_error_m3": 1.7695128917694092e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_011.nc"
+    },
+    {
+      "scenario_id": "id_012",
+      "status": "ok",
+      "wall_s": 50.1990306000007,
+      "n_steps": 26933,
+      "sediment_mass_error_m3": -3.637978807091713e-11,
+      "water_mass_error_m3": -8.352799341082573e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_012.nc"
+    },
+    {
+      "scenario_id": "id_013",
+      "status": "ok",
+      "wall_s": 49.30540459999611,
+      "n_steps": 26800,
+      "sediment_mass_error_m3": 7.821654435247183e-11,
+      "water_mass_error_m3": -1.862645149230957e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_013.nc"
+    },
+    {
+      "scenario_id": "id_014",
+      "status": "ok",
+      "wall_s": 48.108489300000656,
+      "n_steps": 27568,
+      "sediment_mass_error_m3": 1.5279510989785194e-10,
+      "water_mass_error_m3": -3.632158041000366e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_014.nc"
+    },
+    {
+      "scenario_id": "id_015",
+      "status": "ok",
+      "wall_s": 48.156997100006265,
+      "n_steps": 27119,
+      "sediment_mass_error_m3": -4.94765117764473e-10,
+      "water_mass_error_m3": -2.468004822731018e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_015.nc"
+    },
+    {
+      "scenario_id": "id_016",
+      "status": "ok",
+      "wall_s": 44.196473900003184,
+      "n_steps": 24910,
+      "sediment_mass_error_m3": 6.548361852765083e-11,
+      "water_mass_error_m3": 1.1059455573558807e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_016.nc"
+    },
+    {
+      "scenario_id": "id_017",
+      "status": "ok",
+      "wall_s": 45.61315160000231,
+      "n_steps": 25774,
+      "sediment_mass_error_m3": 9.604264050722122e-10,
+      "water_mass_error_m3": 2.1653249859809875e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_017.nc"
+    },
+    {
+      "scenario_id": "id_018",
+      "status": "ok",
+      "wall_s": 49.91843450000306,
+      "n_steps": 28357,
+      "sediment_mass_error_m3": -6.912159733474255e-11,
+      "water_mass_error_m3": -6.05359673500061e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_018.nc"
+    },
+    {
+      "scenario_id": "id_019",
+      "status": "ok",
+      "wall_s": 44.07138180000038,
+      "n_steps": 24863,
+      "sediment_mass_error_m3": -8.440110832452774e-10,
+      "water_mass_error_m3": -4.237517714500427e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_019.nc"
+    },
+    {
+      "scenario_id": "id_020",
+      "status": "ok",
+      "wall_s": 45.85616499999742,
+      "n_steps": 25768,
+      "sediment_mass_error_m3": 1.6298145055770874e-09,
+      "water_mass_error_m3": 5.774199962615967e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_020.nc"
+    },
+    {
+      "scenario_id": "id_021",
+      "status": "ok",
+      "wall_s": 44.95878190000076,
+      "n_steps": 25462,
+      "sediment_mass_error_m3": -7.275957614183426e-12,
+      "water_mass_error_m3": 2.0954757928848267e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_021.nc"
+    },
+    {
+      "scenario_id": "id_022",
+      "status": "ok",
+      "wall_s": 47.596603400001186,
+      "n_steps": 27597,
+      "sediment_mass_error_m3": -1.1368683772161603e-13,
+      "water_mass_error_m3": -3.259629011154175e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_022.nc"
+    },
+    {
+      "scenario_id": "id_023",
+      "status": "ok",
+      "wall_s": 50.1075048000057,
+      "n_steps": 28585,
+      "sediment_mass_error_m3": 2.6193447411060333e-09,
+      "water_mass_error_m3": 1.9266735762357712e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_023.nc"
+    },
+    {
+      "scenario_id": "id_024",
+      "status": "ok",
+      "wall_s": 49.94680089999747,
+      "n_steps": 28421,
+      "sediment_mass_error_m3": 3.8198777474462986e-11,
+      "water_mass_error_m3": 2.9569491744041443e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_024.nc"
+    },
+    {
+      "scenario_id": "id_025",
+      "status": "ok",
+      "wall_s": 48.195161700001336,
+      "n_steps": 27394,
+      "sediment_mass_error_m3": 0.0,
+      "water_mass_error_m3": 1.862645149230957e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_025.nc"
+    },
+    {
+      "scenario_id": "id_026",
+      "status": "ok",
+      "wall_s": 48.842057699999714,
+      "n_steps": 27672,
+      "sediment_mass_error_m3": 1.0186340659856796e-10,
+      "water_mass_error_m3": -2.8870999813079834e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_026.nc"
+    },
+    {
+      "scenario_id": "id_027",
+      "status": "ok",
+      "wall_s": 47.727174400002696,
+      "n_steps": 27226,
+      "sediment_mass_error_m3": 2.837623469531536e-10,
+      "water_mass_error_m3": -5.3682015277445316e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_027.nc"
+    },
+    {
+      "scenario_id": "id_028",
+      "status": "ok",
+      "wall_s": 50.52138489999925,
+      "n_steps": 28280,
+      "sediment_mass_error_m3": 3.3760443329811096e-09,
+      "water_mass_error_m3": -1.0710209608078003e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_028.nc"
+    },
+    {
+      "scenario_id": "id_029",
+      "status": "ok",
+      "wall_s": 48.7778993000029,
+      "n_steps": 27858,
+      "sediment_mass_error_m3": 0.0,
+      "water_mass_error_m3": 4.190951585769653e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_029.nc"
+    },
+    {
+      "scenario_id": "id_030",
+      "status": "ok",
+      "wall_s": 44.47826489999716,
+      "n_steps": 25493,
+      "sediment_mass_error_m3": 3.865352482534945e-12,
+      "water_mass_error_m3": 1.6763806343078613e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_030.nc"
+    },
+    {
+      "scenario_id": "id_031",
+      "status": "ok",
+      "wall_s": 50.0987277000022,
+      "n_steps": 28421,
+      "sediment_mass_error_m3": 4.001776687800884e-11,
+      "water_mass_error_m3": -5.077890818938613e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_031.nc"
+    },
+    {
+      "scenario_id": "id_032",
+      "status": "ok",
+      "wall_s": 52.46469979999529,
+      "n_steps": 29890,
+      "sediment_mass_error_m3": 8.731149137020111e-11,
+      "water_mass_error_m3": -1.594889909029007e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_032.nc"
+    },
+    {
+      "scenario_id": "id_033",
+      "status": "ok",
+      "wall_s": 45.60024899999553,
+      "n_steps": 25599,
+      "sediment_mass_error_m3": 7.275957614183426e-11,
+      "water_mass_error_m3": -6.1409082263708115e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_033.nc"
+    },
+    {
+      "scenario_id": "id_034",
+      "status": "ok",
+      "wall_s": 47.52401509999618,
+      "n_steps": 27105,
+      "sediment_mass_error_m3": -4.547473508864641e-12,
+      "water_mass_error_m3": 2.514570951461792e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_034.nc"
+    },
+    {
+      "scenario_id": "id_035",
+      "status": "ok",
+      "wall_s": 48.88426069999696,
+      "n_steps": 27844,
+      "sediment_mass_error_m3": -1.7053025658242404e-12,
+      "water_mass_error_m3": 8.847564458847046e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_035.nc"
+    },
+    {
+      "scenario_id": "id_036",
+      "status": "ok",
+      "wall_s": 49.25454650000029,
+      "n_steps": 27398,
+      "sediment_mass_error_m3": -5.4569682106375694e-12,
+      "water_mass_error_m3": -1.664739102125168e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_036.nc"
+    },
+    {
+      "scenario_id": "id_037",
+      "status": "ok",
+      "wall_s": 43.636261899999226,
+      "n_steps": 24504,
+      "sediment_mass_error_m3": 2.2737367544323206e-12,
+      "water_mass_error_m3": 4.6566128730773926e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_037.nc"
+    },
+    {
+      "scenario_id": "id_038",
+      "status": "ok",
+      "wall_s": 45.83395929999824,
+      "n_steps": 25364,
+      "sediment_mass_error_m3": -2.546585164964199e-11,
+      "water_mass_error_m3": -3.562308847904205e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_038.nc"
+    },
+    {
+      "scenario_id": "id_039",
+      "status": "ok",
+      "wall_s": 47.725146000004315,
+      "n_steps": 26895,
+      "sediment_mass_error_m3": 5.184119800105691e-11,
+      "water_mass_error_m3": 5.564652383327484e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_039.nc"
+    },
+    {
+      "scenario_id": "id_040",
+      "status": "ok",
+      "wall_s": 45.999426700000186,
+      "n_steps": 25950,
+      "sediment_mass_error_m3": -1.8917489796876907e-09,
+      "water_mass_error_m3": 1.862645149230957e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_040.nc"
+    },
+    {
+      "scenario_id": "id_041",
+      "status": "ok",
+      "wall_s": 47.06374080000387,
+      "n_steps": 26795,
+      "sediment_mass_error_m3": -5.093170329928398e-11,
+      "water_mass_error_m3": 4.656612873077393e-10,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_041.nc"
+    },
+    {
+      "scenario_id": "id_042",
+      "status": "ok",
+      "wall_s": 51.95624500000122,
+      "n_steps": 29744,
+      "sediment_mass_error_m3": -4.3655745685100555e-10,
+      "water_mass_error_m3": -6.752088665962219e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_042.nc"
+    },
+    {
+      "scenario_id": "id_043",
+      "status": "ok",
+      "wall_s": 46.42095910000353,
+      "n_steps": 26383,
+      "sediment_mass_error_m3": 2.5011104298755527e-12,
+      "water_mass_error_m3": -1.1641532182693481e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_043.nc"
+    },
+    {
+      "scenario_id": "id_044",
+      "status": "ok",
+      "wall_s": 51.20186570000078,
+      "n_steps": 28696,
+      "sediment_mass_error_m3": 2.6193447411060333e-10,
+      "water_mass_error_m3": -1.6298145055770874e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_044.nc"
+    },
+    {
+      "scenario_id": "id_045",
+      "status": "ok",
+      "wall_s": 50.147331300002406,
+      "n_steps": 28218,
+      "sediment_mass_error_m3": 1.3387762010097504e-09,
+      "water_mass_error_m3": 6.51925802230835e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_045.nc"
+    },
+    {
+      "scenario_id": "id_046",
+      "status": "ok",
+      "wall_s": 50.06212439999945,
+      "n_steps": 27968,
+      "sediment_mass_error_m3": -1.3387762010097504e-09,
+      "water_mass_error_m3": 2.9103830456733704e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_046.nc"
+    },
+    {
+      "scenario_id": "id_047",
+      "status": "ok",
+      "wall_s": 47.008235300003435,
+      "n_steps": 26334,
+      "sediment_mass_error_m3": 8.149072527885437e-10,
+      "water_mass_error_m3": -5.634501576423645e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\id_047.nc"
+    },
+    {
+      "scenario_id": "ood_000",
+      "status": "ok",
+      "wall_s": 46.06467580000026,
+      "n_steps": 25682,
+      "sediment_mass_error_m3": 2.9103830456733704e-10,
+      "water_mass_error_m3": 4.1676685214042664e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\ood_000.nc"
+    },
+    {
+      "scenario_id": "ood_001",
+      "status": "ok",
+      "wall_s": 47.97924299999431,
+      "n_steps": 28287,
+      "sediment_mass_error_m3": -6.984919309616089e-10,
+      "water_mass_error_m3": -9.313225746154785e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\ood_001.nc"
+    },
+    {
+      "scenario_id": "ood_002",
+      "status": "ok",
+      "wall_s": 47.22767639999802,
+      "n_steps": 27660,
+      "sediment_mass_error_m3": 3.055902197957039e-09,
+      "water_mass_error_m3": 1.979060471057892e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\ood_002.nc"
+    },
+    {
+      "scenario_id": "ood_003",
+      "status": "ok",
+      "wall_s": 47.45651709999947,
+      "n_steps": 28279,
+      "sediment_mass_error_m3": -3.958120942115784e-09,
+      "water_mass_error_m3": 8.905772119760513e-09,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\ood_003.nc"
+    },
+    {
+      "scenario_id": "ood_004",
+      "status": "ok",
+      "wall_s": 44.370049000004656,
+      "n_steps": 25925,
+      "sediment_mass_error_m3": -3.725290298461914e-09,
+      "water_mass_error_m3": 4.0512531995773315e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\ood_004.nc"
+    },
+    {
+      "scenario_id": "ood_005",
+      "status": "ok",
+      "wall_s": 46.64756750000379,
+      "n_steps": 27986,
+      "sediment_mass_error_m3": -1.1641532182693481e-09,
+      "water_mass_error_m3": 1.3969838619232178e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\ood_005.nc"
+    },
+    {
+      "scenario_id": "ood_006",
+      "status": "ok",
+      "wall_s": 47.10718379999889,
+      "n_steps": 28844,
+      "sediment_mass_error_m3": -1.280568540096283e-09,
+      "water_mass_error_m3": 1.6763806343078613e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\ood_006.nc"
+    },
+    {
+      "scenario_id": "ood_007",
+      "status": "ok",
+      "wall_s": 49.0266546999992,
+      "n_steps": 30690,
+      "sediment_mass_error_m3": 1.3969838619232178e-09,
+      "water_mass_error_m3": -3.341119736433029e-08,
+      "path": "C:\\Users\\tiden\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\701a3014-fda1-48f0-9768-8f3615e8d9f3\\2f9a1ab5-bbcd-4634-9da0-02f70cbd7051\\scratch-2026-12-02-636bbb\\coastmind-ai\\data\\synthetic\\scenarios\\ood_007.nc"
+    }
+  ],
+  "total_wall_time_s": 394.6624759000042
+}

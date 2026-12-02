@@ -1,0 +1,11 @@
+test,quantity,value,criterion,result,note
+V1 lake at rest,max |U| after 1800 s [m/s],3.253083479220941e-15,< 1e-10,PASS,
+V2 closed-basin mass,relative volume change [-],0.0,< 1e-12,PASS,min depth 5.04e-05 m (must be >= 0)
+V3 dam break (Ritter),"L1 depth error, 50 cells [m]",0.021098088860162026,decreasing with refinement,PASS,
+V3 dam break (Ritter),"L1 depth error, 100 cells [m]",0.015677031464295176,decreasing with refinement,PASS,
+V3 dam break (Ritter),"L1 depth error, 200 cells [m]",0.010722126763862578,decreasing with refinement,PASS,
+V3 dam break (Ritter),"L1 depth error, 400 cells [m]",0.006853545764848803,decreasing with refinement,PASS,
+V3 dam break (Ritter),observed order (200->400 cells),0.6456686147095534,> 0.5 (first-order scheme),PASS,
+V4 wind set-up,surface slope numerical / analytical [-],0.9979365269390404,within 5 %,PASS,analytical slope 9.731e-06
+V5 uniform flow (Manning),mid-channel depth / normal depth [-],1.00865024709024,within 5 %,PASS,normal depth 0.846 m
+V6 Exner closed domain,sum of bed change after 100 steps [m],1.3964523981613297e-16,< 1e-9,PASS,
