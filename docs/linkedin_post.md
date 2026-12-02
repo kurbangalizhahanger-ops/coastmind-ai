@@ -1,4 +1,4 @@
-# LinkedIn post (draft: fill in the two links after you publish)
+# LinkedIn post (draft)
 
 🌊 **CoastMind AI: my independent coastal engineering research project**
 
@@ -32,8 +32,8 @@ missing physics, and why honest baselines matter more than complex models.
 
 I hope to study **Port, Waterway and Coastal Engineering** next.
 
-💻 Code: <GitHub repository link>
-🌐 Live demo: <GitHub Pages link>
+💻 Code: https://github.com/kurbangalizhahanger-ops/coastmind-ai
+🌐 Live demo: https://kurbangalizhahanger-ops.github.io/coastmind-ai/
 
 Built with help from AI tools (Claude) for code and explanations.
 

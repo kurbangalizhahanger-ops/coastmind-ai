@@ -47,7 +47,7 @@ Environment: Windows 11, Python 3.11.7, 8 CPU cores, 2 December 2026.
 | Timeline works | PASS | slider set to last snapshot; Play at 2× advanced 5 snapshots in 2.7 s; Pause; Reset |
 | Scenario selection works | PASS | switched S3 → S5, telemetry updated |
 | Telemetry from exported data | PASS | `telemetry.js` computes every value from the arrays; caught and fixed a real bug (transport scale rounded to 0) |
-| GitHub Pages public site | NOT TESTED | workflow written; you must deploy it (`docs/deployment.md`) |
+| GitHub Pages public site | PASS | https://kurbangalizhahanger-ops.github.io/coastmind-ai/ loads, 0 console errors, 6 scenarios |
 | Rendering speed at full frame rate | NOT TESTED | the browser pane was hidden, so animation frames did not run; static renders were checked |
 
 ## Research
@@ -69,4 +69,4 @@ Environment: Windows 11, Python 3.11.7, 8 CPU cores, 2 December 2026.
 | Interview preparation | PASS | `docs/interview_preparation.md` (33 questions), `docs/presentation_2min.md` |
 | LinkedIn post | PASS | `docs/linkedin_post.md` (links left as placeholders) |
 | Colab notebooks | PASS (locally) | all 5 executed with nbclient, 0 errors; **not run in Google Colab itself** |
-| Git repository | NOT TESTED | not initialised or pushed (your decision; commands in deployment guide) |
+| Git repository | PASS | https://github.com/kurbangalizhahanger-ops/coastmind-ai (public) |
